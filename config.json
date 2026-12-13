@@ -2,6 +2,49 @@
   "min_score": 0.5,
   "stable_frames": 5,
   "release_frames": 10,
+  "pause_gesture": "OK",
+  "default_profile": "Domyślny",
+  "profiles": {
+    "Domyślny": {
+      "processes": [],
+      "titles": [],
+      "mappings": {
+        "Closed_Fist": "b",
+        "Thumb_Up": "right",
+        "Thumb_Down": "left",
+        "Swipe_Right": "right",
+        "Swipe_Left": "left",
+        "Rock": "esc",
+        "Trzy": "home"
+      }
+    },
+    "PowerPoint": {
+      "processes": [
+        "POWERPNT.EXE"
+      ],
+      "titles": [],
+      "mappings": {
+        "Swipe_Right": "right",
+        "Swipe_Left": "left",
+        "Closed_Fist": "b",
+        "Trzy": "home",
+        "Rock": "esc"
+      }
+    },
+    "Spotify": {
+      "processes": [
+        "Spotify.exe"
+      ],
+      "titles": [],
+      "mappings": {
+        "Swipe_Right": "media_next",
+        "Swipe_Left": "media_previous",
+        "Closed_Fist": "media_play_pause",
+        "Thumb_Up": "media_volume_up",
+        "Thumb_Down": "media_volume_down"
+      }
+    }
+  },
   "swipe": {
     "window_s": 0.4,
     "min_distance": 0.25,
@@ -9,15 +52,16 @@
     "cooldown_s": 0.8,
     "required_gesture": "Open_Palm"
   },
-  "mappings": {
-    "Thumb_Up": "right",
-    "Thumb_Down": "left",
-    "Swipe_Right": "right",
-    "Swipe_Left": "left"
-  },
   "camera": {
     "index": 0,
     "width": 1280,
     "height": 720
+  },
+  "custom": {
+    "data_path": "data/custom_gestures.csv",
+    "samples_per_gesture": 200,
+    "n_neighbors": 5,
+    "max_distance": 0.8,
+    "min_agreement": 0.6
   }
 }

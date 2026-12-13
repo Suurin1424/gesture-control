@@ -6,6 +6,7 @@ GREEN = (0, 200, 0)
 ORANGE = (0, 165, 255)
 BLUE = (255, 150, 0)
 WHITE = (255, 255, 255)
+RED = (0, 0, 220)
 
 # Zalecany obszar dla nadgarstka (znormalizowane x1, y1, x2, y2)
 ZONE = (0.2, 0.2, 0.8, 0.9)
@@ -28,7 +29,8 @@ def _bar(frame, y: int, value: float, color, label: str) -> None:
 
 
 def draw_overlay(frame, landmarks, gesture, score, mapped, gesture_filter,
-                 swipe_detector, t, last_action, last_action_t) -> None:
+                 swipe_detector, t, last_action, last_action_t,
+                 paused: bool = False, pause_gesture: str | None = None) -> None:
     h, w = frame.shape[:2]
     hand = landmarks is not None
     wrist = landmarks[0] if hand else None
@@ -47,7 +49,9 @@ def draw_overlay(frame, landmarks, gesture, score, mapped, gesture_filter,
             cv2.line(frame, a, b, BLUE, 3)
 
     # Komunikat: co uzytkownik ma teraz zrobic
-    if not hand:
+    if paused:
+        msg, color = f"PAUZA - pokaz {pause_gesture}, aby wznowic", RED
+    elif not hand:
         msg, color = "Pokaz dlon do kamery", GRAY
     elif not in_zone:
         msg, color = "Przesun dlon do ramki", ORANGE
@@ -69,6 +73,8 @@ def draw_overlay(frame, landmarks, gesture, score, mapped, gesture_filter,
     flash = last_action_t is not None and t - last_action_t < FLASH_S
     if flash:
         border = BLUE
+    elif paused:
+        border = RED
     elif in_zone:
         border = GREEN
     elif hand:

@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 *.code-workspace
+
+# Pliki robocze rozszerzen VS Code (nie sa czescia projektu)
+.github/modernize/
